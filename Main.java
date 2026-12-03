@@ -4,64 +4,116 @@
  * and open the template in the editor.
  */
 
-package javaapplication79;
+package javaapplication200;
+
+/**
+ *
+ * @author STUDENT
+ */
 
 
 
+class Vehicle {
+    protected String brand;
 
-class Employee {
-
-    protected String Name;
-    protected double Salary;
-
-    public Employee(String Name, double Salary) {
-        this.Name = Name;
-        this.Salary = Salary;
+    public Vehicle(String brand) {
+        this.brand = brand;
     }
 
-    protected void displayInfo() {
-        System.out.println("Name: " + Name);
-        System.out.println("Salary: " + Salary);
+    public String getSpecs() {
+        return "Brand: " + brand;
     }
 }
 
+class Car extends Vehicle {
+    private int numDoors;
 
-class Manager extends Employee {
-
-    private String department;
-
-    public Manager(String Name, double Salary, String department) {
-        super(Name, Salary);
-        this.department = department;
+    public Car(String brand, int numDoors) {
+        super(brand);
+        this.numDoors = numDoors;
     }
 
     @Override
-    public void displayInfo() {
-        System.out.println("Manager Information:");
-        System.out.println("Name: " + Name);
-        System.out.println("Salary: " + Salary);
-        System.out.println("Department: " + department);
+    public String getSpecs() {
+        return super.getSpecs() + ", Number of Doors: " + numDoors;
     }
 
-    public String getDepartment() {
-        return department;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+
+        if (!(o instanceof Car))
+            return false;
+
+        Car other = (Car) o;
+
+        return brand.equals(other.brand)
+                && numDoors == other.numDoors;
+    }
+
+    public int getNumDoors() {
+        return numDoors;
+    }
+}
+
+class Bicycle extends Vehicle {
+    private boolean hasBasket;
+
+    public Bicycle(String brand, boolean hasBasket) {
+        super(brand);
+        this.hasBasket = hasBasket;
+    }
+
+    public boolean isHasBasket() {
+        return hasBasket;
+    }
+
+    @Override
+    public String getSpecs() {
+        return super.getSpecs() + ", Has Basket: " + hasBasket;
     }
 }
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void inspectVehicle(Vehicle v) {
 
-        Employee emp = new Manager("Ahmed", 15000, "IT");
+        System.out.println(v.getSpecs());
 
-        emp.displayInfo();
+        if (v instanceof Car) {
+            Car c = (Car) v;
+            System.out.println("Number of Doors: " + c.getNumDoors());
 
-        if (emp instanceof Manager) {
+        } else if (v instanceof Bicycle) {
+            Bicycle b = (Bicycle) v;
+            System.out.println("Has Basket: " + b.isHasBasket());
 
-            Manager mgr = (Manager) emp;
-
-            System.out.println("Department using getter: "
-                    + mgr.getDepartment());
+        } else {
+            System.out.println("Unknown vehicle type");
         }
     }
+
+    public static void main(String[] args) {
+
+        Car car1 = new Car("Toyota", 4);
+        Car car2 = new Car("Toyota", 4);
+        Car car3 = new Car("BMW", 2);
+
+        Bicycle bike = new Bicycle("Giant", true);
+
+        // Inspect vehicles
+        inspectVehicle(car1);
+        inspectVehicle(bike);
+
+        // Compare using == and equals()
+        System.out.println("\nComparing Cars:");
+
+        System.out.println("car1 == car2: " + (car1 == car2));
+        System.out.println("car1.equals(car2): " + car1.equals(car2));
+
+        System.out.println("car1 == car3: " + (car1 == car3));
+        System.out.println("car1.equals(car3): " + car1.equals(car3));
+    }
 }
+

@@ -9,177 +9,144 @@
  * @author STUDENT
  */
 
+class Employee {
+    protected String name;
+    protected double baseSalary;
 
-class LibraryItem {
-    private int itemId;
-    private String title;
-    private int publicationYear;
-
-    public LibraryItem(int itemId, String title, int publicationYear) {
-        this.itemId = itemId;
-        this.title = title;
-        this.publicationYear = publicationYear;
+    public Employee(String name, double baseSalary) {
+        this.name = name;
+        this.baseSalary = baseSalary;
     }
 
-    public int getItemId() {
-        return itemId;
+    public double calculatePay() {
+        return baseSalary;
     }
 
-    public void setItemId(int itemId) {
-        this.itemId = itemId;
+    public double calculatePay(double bonus) {
+        return baseSalary + bonus;
     }
 
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public int getPublicationYear() {
-        return publicationYear;
-    }
-
-    public void setPublicationYear(int publicationYear) {
-        this.publicationYear = publicationYear;
-    }
-
-    public double calculateLateFee(int days) {
-        return days * 5;
-    }
-
-    public double calculateLateFee(int days, double discount) {
-        return calculateLateFee(days) -
-                (calculateLateFee(days) * discount / 100);
-    }
-
-    public void displayInfo() {
-        System.out.println("Item ID: " + itemId);
-        System.out.println("Title: " + title);
-        System.out.println("Publication Year: " + publicationYear);
-    }
-
-    @Override
-    public String toString() {
-        return "Item ID: " + itemId +
-                ", Title: " + title +
-                ", Publication Year: " + publicationYear;
+    public String getDetails() {
+        return "Name: " + name + ", Base Salary: " + baseSalary;
     }
 }
 
-class PrintedBook extends LibraryItem {
-    private final String author;
-    private final int numberOfPages;
+class Manager extends Employee {
+    private String department;
+    private double bonus;
 
-    public PrintedBook(int itemId, String title, int publicationYear,
-                       String author, int numberOfPages) {
-
-        super(itemId, title, publicationYear);
-        this.author = author;
-        this.numberOfPages = numberOfPages;
+    public Manager(String name, double baseSalary,
+                   String department, double bonus) {
+        super(name, baseSalary);
+        this.department = department;
+        this.bonus = bonus;
     }
 
     @Override
-    public double calculateLateFee(int days) {
-        return days * 7;
+    public double calculatePay() {
+        return baseSalary + bonus;
     }
 
     @Override
-    public void displayInfo() {
-        super.displayInfo();
-        System.out.println("Author: " + author);
-        System.out.println("Number of Pages: " + numberOfPages);
+    public String getDetails() {
+        return super.getDetails()
+                + ", Department: " + department
+                + ", Bonus: " + bonus;
     }
 
-    @Override
-    public String toString() {
-        return super.toString() +
-                ", Author: " + author +
-                ", Number of Pages: " + numberOfPages;
+    public String getDepartment() {
+        return department;
     }
 }
 
-class DigitalResource extends LibraryItem {
-    private final String fileFormat;
-    private final double fileSize;
+class Developer extends Employee {
+    private String programmingLanguage;
 
-    public DigitalResource(int itemId, String title, int publicationYear,
-                           String fileFormat, double fileSize) {
-
-        super(itemId, title, publicationYear);
-        this.fileFormat = fileFormat;
-        this.fileSize = fileSize;
+    public Developer(String name, double baseSalary,
+                     String programmingLanguage) {
+        super(name, baseSalary);
+        this.programmingLanguage = programmingLanguage;
     }
 
     @Override
-    public double calculateLateFee(int days) {
-        return days * 3;
+    public double calculatePay() {
+        return baseSalary * 1.10;
     }
 
     @Override
-    public void displayInfo() {
-        super.displayInfo();
-        System.out.println("File Format: " + fileFormat);
-        System.out.println("File Size: " + fileSize + " MB");
+    public String getDetails() {
+        return super.getDetails()
+                + ", Programming Language: " + programmingLanguage;
+    }
+
+    public String getProgrammingLanguage() {
+        return programmingLanguage;
     }
 
     @Override
-    public String toString() {
-        return super.toString() +
-                ", File Format: " + fileFormat +
-                ", File Size: " + fileSize + " MB";
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+
+        if (!(o instanceof Developer))
+            return false;
+
+        Developer other = (Developer) o;
+
+        return programmingLanguage.equals(other.programmingLanguage)
+                && Double.compare(baseSalary, other.baseSalary) == 0;
     }
 }
-
 
 public class q2 {
+
+    public static void processEmployee(Employee emp) {
+
+        System.out.println(emp.getDetails());
+        System.out.println("Pay: " + emp.calculatePay());
+
+        if (emp instanceof Manager) {
+            Manager m = (Manager) emp;
+
+            System.out.println("Department: "
+                    + m.getDepartment());
+
+        } else if (emp instanceof Developer) {
+            Developer d = (Developer) emp;
+
+            System.out.println("Programming Language: "
+                    + d.getProgrammingLanguage());
+        }
+
+        System.out.println("-------------------------");
+    }
+
     public static void main(String[] args) {
 
-        PrintedBook book = new PrintedBook(
-                101, "Java Programming", 2024,
-                "James Gosling", 350);
+        Employee emp = new Employee("Ahmed", 5000);
 
-        DigitalResource resource = new DigitalResource(
-                102, "Java Tutorial", 2025,
-                "PDF", 25.5);
+        Manager manager = new Manager(
+                "Mohamed", 8000, "IT", 2000);
 
-        System.out.println("PRINTED BOOK");
-        book.displayInfo();
+        Developer dev1 = new Developer(
+                "Ali", 7000, "Java");
 
-        System.out.println("----------------");
+        Developer dev2 = new Developer(
+                "Ali", 7000, "Java");
 
-        System.out.println("DIGITAL RESOURCE");
-        resource.displayInfo();
+        processEmployee(emp);
+        processEmployee(manager);
+        processEmployee(dev1);
 
-        System.out.println("----------------");
+        System.out.println("Employee Pay with Bonus: "
+                + emp.calculatePay(1000));
 
-        System.out.println("Book Late Fee for 5 Days: "
-                + book.calculateLateFee(5));
+        System.out.println("\nComparing Developers:");
 
-        System.out.println("Digital Resource Late Fee for 5 Days: "
-                + resource.calculateLateFee(5));
+        System.out.println("dev1 == dev2: "
+                + (dev1 == dev2));
 
-        System.out.println("----------------");
-
-        System.out.println("Book with 10% Discount: "
-                + book.calculateLateFee(5, 10));
-
-        System.out.println("Digital Resource with 10% Discount: "
-                + resource.calculateLateFee(5, 10));
-
-        System.out.println("----------------");
-
-        System.out.println(book);
-        System.out.println(resource);
-
-        System.out.println("----------------");
-
-        LibraryItem item = new PrintedBook(
-                103, "OOP Java", 2023,
-                "John Smith", 400);
-
-        System.out.println("Parent Reference Late Fee: "
-                + item.calculateLateFee(5));
+        System.out.println("dev1.equals(dev2): "
+                + dev1.equals(dev2));
     }
 }
